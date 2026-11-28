@@ -1,17 +1,16 @@
 {
   "name": "test-contract-bonding",
   "version": "1.0.0",
-  "description": "contractbonding.ca — Construction & Surety Bonds Website with Neon Postgres Lead Database & Admin Dashboard",
+  "description": "contractbonding.ca — Construction & Surety Bonds Website on Google Cloud Run & Firestore (Canada)",
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "start": "node dev-server.js",
+    "start": "node server.js",
     "test": "node test-suite.js"
   },
   "dependencies": {
+    "@google-cloud/firestore": "^9.4.1",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@neondatabase/serverless": "^1.0.0",
-    "@vercel/analytics": "^2.0.1",
     "mcp-handler": "^2.1.1",
     "zod": "^4.6.7"
   },

@@ -11,6 +11,8 @@
 
 "use strict";
 
+process.env.USE_LOCAL_STORE = "true";
+
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
@@ -94,9 +96,9 @@ async function runTests() {
     assert.ok(privacyHtml.includes("AB PIPA s. 13.1"), "/privacy should include AB PIPA cross-border disclosure");
     assert.ok(
       privacyHtml.includes("info@nexusinsurancebrokers.com") &&
-        privacyHtml.includes("yul1") &&
+        privacyHtml.includes("northamerica-northeast1") &&
         !privacyHtml.includes("Chase Pierce Addison"),
-      "/privacy should list confirmed Privacy Officer email, yul1 region, and omit personal name"
+      "/privacy should list confirmed Privacy Officer email, northamerica-northeast1 region, and omit personal name"
     );
 
     const seoSlugs = [
@@ -132,11 +134,33 @@ async function runTests() {
       "Checklist PDF should serve application/pdf content-type"
     );
 
-    // 1b. Verify private notes and internal markdown files return 404
-    const notesRes = await fetch(`${baseUrl}/notes/README.md`);
-    assert.strictEqual(notesRes.status, 404, "/notes/README.md should return 404");
-    const notesDirRes = await fetch(`${baseUrl}/notes`);
-    assert.strictEqual(notesDirRes.status, 404, "/notes should return 404");
+    // 1b. Verify private notes, internal backend files, /healthz, and security headers
+    const healthRes = await fetch(`${baseUrl}/healthz`);
+    assert.strictEqual(healthRes.status, 200, "/healthz should return 200");
+    const healthData = await healthRes.json();
+    assert.strictEqual(healthData.ok, true, "/healthz should return ok: true");
+
+    assert.strictEqual(homeRes.headers.get("x-content-type-options"), "nosniff", "Homepage should set X-Content-Type-Options");
+    assert.strictEqual(homeRes.headers.get("x-frame-options"), "DENY", "Homepage should set X-Frame-Options");
+    assert.ok(homeRes.headers.get("referrer-policy"), "Homepage should set Referrer-Policy");
+    assert.ok(homeRes.headers.get("permissions-policy"), "Homepage should set Permissions-Policy");
+
+    assert.strictEqual(adminPageRes.headers.get("x-robots-tag"), "noindex, nofollow", "/admin should set X-Robots-Tag");
+    assert.ok((adminPageRes.headers.get("cache-control") || "").includes("no-store"), "/admin should set Cache-Control: no-store");
+
+    const blockedPaths = [
+      "/notes/README.md",
+      "/notes",
+      "/lib/db.js",
+      "/api/leads.js",
+      "/package.json",
+      "/server.js",
+      "/Dockerfile",
+    ];
+    for (const blockedPath of blockedPaths) {
+      const blockedRes = await fetch(`${baseUrl}${blockedPath}`);
+      assert.strictEqual(blockedRes.status, 404, `${blockedPath} should return 404`);
+    }
 
     // 2. Verify unauthenticated access to /api/leads is blocked
     const unauthLeadsRes = await fetch(`${baseUrl}/api/leads`);

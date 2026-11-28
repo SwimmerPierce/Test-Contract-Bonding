@@ -1,7 +1,9 @@
 /**
  * File: api/leads.js
- * Description: Serverless endpoint for lead submissions (POST) and admin lead management
- *              (GET, PATCH, DELETE) backed by Vercel Neon Postgres.
+ * Description: API handler for lead submissions (POST) and admin lead management
+ *              (GET, PATCH, DELETE) backed by Google Cloud Firestore (Canada).
+ * Dependencies: ../lib/db, ../lib/auth, ../lib/http, ../lib/email.
+ * Role: /api/leads route handler mounted by server.js on Cloud Run.
  */
 
 "use strict";

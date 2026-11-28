@@ -1,0 +1,35 @@
+# Google Cloud Build configuration for contractbonding.ca
+# Builds and deploys strictly in northamerica-northeast1 (Montréal, Canada).
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "northamerica-northeast1-docker.pkg.dev/$PROJECT_ID/contractbonding/web:$SHORT_SHA"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "northamerica-northeast1-docker.pkg.dev/$PROJECT_ID/contractbonding/web:$SHORT_SHA"
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    entrypoint: "gcloud"
+    args:
+      - "run"
+      - "deploy"
+      - "contractbonding-web"
+      - "--image=northamerica-northeast1-docker.pkg.dev/$PROJECT_ID/contractbonding/web:$SHORT_SHA"
+      - "--region=northamerica-northeast1"
+      - "--platform=managed"
+      - "--allow-unauthenticated"
+      - "--min-instances=0"
+      - "--max-instances=3"
+      - "--port=8080"
+      - "--set-env-vars=NODE_ENV=production,GCP_REGION=northamerica-northeast1"
+
+images:
+  - "northamerica-northeast1-docker.pkg.dev/$PROJECT_ID/contractbonding/web:$SHORT_SHA"

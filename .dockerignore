@@ -1,0 +1,13 @@
+.git
+node_modules
+.env
+.env.*
+notes/
+*.md
+.local-leads.json
+test-suite.js
+vercel.json
+.vercelignore
+deploy-gcp.ps1
+cloudbuild.yaml
+*.log

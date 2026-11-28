@@ -231,7 +231,7 @@
       if (dbStorageBadge) {
         dbStorageBadge.hidden = false;
         dbStorageBadge.textContent =
-          data.storage === "neon-postgres" ? "Neon Postgres Active" : "Local Dev Store";
+          data.storage === "firestore-canada" ? "Firestore Canada Active" : "Local Dev Store";
       }
 
       updateKpis();

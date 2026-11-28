@@ -1,8 +1,8 @@
 <!--
   File: admin/index.html
   Description: Password-protected Admin Dashboard (/admin) for contractbonding.ca and
-               Nexus Insurance Brokers Ltd. (Burnaby, BC), displaying Neon Postgres lead
-               submissions with KPIs, filtering, status management, CSV export, and detail modals.
+               Nexus Insurance Brokers Ltd. (Burnaby, BC), displaying Google Cloud Firestore (Canada)
+               lead submissions with KPIs, filtering, status management, CSV export, and detail modals.
 -->
 <!DOCTYPE html>
 <html lang="en-CA">
@@ -41,7 +41,7 @@
 
       <div class="admin-header__actions">
         <span id="admin-user-badge" class="user-pill" hidden></span>
-        <span id="db-storage-badge" class="storage-pill" hidden>Neon Postgres</span>
+        <span id="db-storage-badge" class="storage-pill" hidden>Firestore (Canada)</span>
         <a href="/" class="btn btn--outline btn--sm">View Public Site</a>
         <button type="button" id="logout-btn" class="btn btn--primary btn--sm" hidden>
           Sign Out
@@ -306,7 +306,7 @@
       <div class="modal__header">
         <span class="section-eyebrow">Manual Entry</span>
         <h2 id="add-lead-title">Add Surety Lead</h2>
-        <p class="modal__lead">Log a phone or email lead directly into the Neon Postgres database.</p>
+        <p class="modal__lead">Log a phone or email lead directly into Google Cloud Firestore (Canada).</p>
       </div>
 
       <form id="add-lead-form" class="modal-form" novalidate>

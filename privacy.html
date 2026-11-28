@@ -204,8 +204,8 @@
               consent timestamp, and CASL 6-month inquiry implied consent expiry tracking.
             </li>
             <li>
-              <strong>Technical &amp; Security Logs:</strong> Standard server/edge logs, privacy-friendly web analytics
-              (<code>@vercel/analytics</code>), and IP rate-limiting security logs on administrative authentication
+              <strong>Technical &amp; Security Logs:</strong> Standard Google Cloud Run server access logs (hosted
+              in Montr&eacute;al, Canada) and IP rate-limiting security logs on administrative authentication
               endpoints (<code>/api/auth</code>) to prevent unauthorized access.
             </li>
           </ul>
@@ -242,15 +242,16 @@
           <div class="legal-callout">
             <p style="margin:0;color:#78350f;">
               To operate this website and store online lead submissions, <strong>Nexus Insurance Brokers Ltd.</strong>
-              uses third-party cloud infrastructure and email service providers&mdash;including Vercel Inc. (website
-              hosting and global edge network), Neon Inc. / AWS (database hosting), and transactional email providers
-              (such as Resend). Primary serverless execution (<code>yul1</code> &mdash; Montr&eacute;al, Canada) and
-              production database hosting (<code>aws-ca-central-1</code> &mdash; Montr&eacute;al, Canada) are
-              configured for Canadian regions where supported; however, certain operational logs, backups, edge
-              routing, or support processing may occur outside Canada, including in the <strong>United States</strong>.
-              Information processed outside Canada may be subject to the laws of that jurisdiction, including lawful
-              access by foreign courts, law enforcement, or national security authorities. Nexus maintains contractual
-              and technical safeguards (PIPA s. 34) to protect your information.
+              hosts the web application, APIs, and database on <strong>Google Cloud Platform</strong> strictly pinned
+              to the Canadian region <code>northamerica-northeast1</code> (Montr&eacute;al, Canada) for both Cloud Run
+              compute and Cloud Firestore database storage. Transactional notification emails (internal broker alerts
+              and applicant confirmations) are delivered via <strong>Resend</strong>, whose email-routing infrastructure
+              may process message payloads outside Canada, including in the <strong>United States</strong>. Certain
+              Google Cloud operational or support metadata may also involve cross-border processing under Google
+              Cloud&rsquo;s Data Processing Addendum. Information processed outside Canada may be subject to the laws
+              of that jurisdiction, including lawful access by foreign courts, law enforcement, or national security
+              authorities. Nexus maintains contractual and technical safeguards (PIPA s. 34) to protect your
+              information.
             </p>
           </div>
         </article>

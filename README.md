@@ -1,33 +1,38 @@
-# contractbonding.ca — Construction & Surety Bonds Website + Neon Postgres Lead Dashboard
+# contractbonding.ca — Construction & Surety Bonds Website (Google Cloud Canada)
 
-Full-stack Vercel website for **contractbonding.ca** with Trusted Broker Partner **Nexus Insurance Brokers Ltd.** (Burnaby, BC), featuring serverless lead capture into **Vercel Neon Postgres** and a password-protected `/admin` dashboard.
+Full-stack website for **contractbonding.ca** with Trusted Broker Partner **Nexus Insurance Brokers Ltd.** (Burnaby, BC), hosted on **Google Cloud Run** (`northamerica-northeast1` — Montréal, Canada) with **Google Cloud Firestore** (Native Mode, `northamerica-northeast1`) and a password-protected `/admin` lead dashboard.
 
 ## Architecture & Files
 
-- [index.html](index.html) — Public homepage with hero section, surety fundamentals, 3 C's of Surety, benefits, bond types (Tender, Final, Administrative/Other), interactive rate calculator, 3-step workflow, testimonials, and modal dialogs for **Contact Us** and **Apply Now**.
-- [styles.css](styles.css) — Responsive stylesheet for the public website.
-- [app.js](app.js) — Client-side interactivity for navigation, the Surety Bond Rate Calculator, and submitting **Contact Us** and **Apply Now** leads to `POST /api/leads`.
-- [admin/index.html](admin/index.html), [admin/admin.css](admin/admin.css), [admin/admin.js](admin/admin.js) — Password-protected `/admin` dashboard displaying KPI metrics, real-time search/filtering, pipeline status updates, broker underwriting notes, manual lead entry, and CSV export.
-- [api/leads.js](api/leads.js) — Vercel Node.js serverless function handling `POST`, `GET`, `PATCH`, and `DELETE` operations on leads.
-- [api/auth.js](api/auth.js) — Vercel Node.js serverless function handling `/admin` password verification and signed `HttpOnly` session cookies.
-- [lib/db.js](lib/db.js) — `@neondatabase/serverless` Postgres connection layer with automatic `CREATE TABLE IF NOT EXISTS surety_leads` initialization (plus a local JSON fallback when running offline without `DATABASE_URL`).
-- [lib/auth.js](lib/auth.js) — Constant-time password verification and HMAC-SHA256 session token signing.
-- [vercel.json](vercel.json) — Vercel routing configuration (`cleanUrls: true` and `/admin` rewrite).
+- [server.js](server.js) — Production Node.js HTTP server for Cloud Run (`0.0.0.0:8080`), enforcing security headers, `/admin` `noindex`/`no-store`, clean URLs, `/healthz`, graceful `SIGTERM` shutdown, and `404` blocking for internal/backend files.
+- [dev-server.js](dev-server.js) — Local development server wrapper delegating to [server.js](server.js) on port `3000`.
+- [Dockerfile](Dockerfile) & [.dockerignore](.dockerignore) — Alpine Node.js 20 container image for Cloud Run.
+- [index.html](index.html), [styles.css](styles.css), [app.js](app.js) — Public website, Surety Bond Rate Calculator, and **Contact Us**, **Apply Now**, and **Checklist** modal forms submitting to `POST /api/leads`.
+- [admin/index.html](admin/index.html), [admin/admin.css](admin/admin.css), [admin/admin.js](admin/admin.js) — Password-protected `/admin` dashboard displaying KPI metrics, search/filtering, pipeline status updates, broker supervision sign-off, manual lead entry, and CSV export.
+- [api/leads.js](api/leads.js) — API handler for `POST`, `GET`, `PATCH`, and `DELETE` operations on leads.
+- [api/auth.js](api/auth.js) — API handler for `/admin` credential verification and signed `HttpOnly` session cookies.
+- [lib/db.js](lib/db.js) — Google Cloud Firestore client (`surety_leads` collection with atomic numeric ID counter) plus an automatic `.local-leads.json` fallback when running offline.
+- [lib/auth.js](lib/auth.js) — Constant-time password verification, HMAC-SHA256 session token signing, and Firestore-backed IP brute-force rate limiting (`auth_attempts`).
+- [lib/email.js](lib/email.js) — Transactional email notifications via Resend (`RESEND_API_KEY`).
+- [deploy-gcp.ps1](deploy-gcp.ps1) & [cloudbuild.yaml](cloudbuild.yaml) — Regional deployment automation pinned to `northamerica-northeast1` (Montréal, Canada).
 
-## Environment Variables (Vercel + Neon Free Tier)
+## Environment Variables & Secrets (Google Cloud Secret Manager)
 
-Configure the following environment variables in your Vercel project settings (see [.env.example](.env.example)):
+All production secrets should be stored in **Google Cloud Secret Manager** using **User-Managed Replication pinned strictly to `northamerica-northeast1`**:
 
 | Variable | Description |
 | :--- | :--- |
-| `DATABASE_URL` | Automatically injected when connecting a free **Neon Postgres** store from the Vercel Marketplace (**Storage → Create Database → Neon**). Also accepts `POSTGRES_URL` or `NEON_DATABASE_URL`. |
-| `ADMIN_PASSWORD` | Password required to unlock the `/admin` dashboard (must be set in `.env` locally and in Vercel Project Settings → Environment Variables; no default fallback exists in source code). |
-
-The `surety_leads` table and indexes are created automatically on the first request—no manual SQL migration is required.
+| `ADMIN_PASSWORD` | Master fallback password for `/admin`. |
+| `ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, `ADMIN_PASSWORD_NATHAN` | Individual broker passwords for `/admin`. |
+| `SESSION_SECRET` | Secret key used to sign `/admin` HMAC-SHA256 session cookies. |
+| `RESEND_API_KEY` | Resend API key for internal lead alerts & applicant confirmations. |
+| `ALERT_FROM_EMAIL` | Verified sender address (e.g., `alerts@contractbonding.ca`). |
+| `ALERT_TO_EMAILS` | Comma-separated internal alert recipients. |
+| `GCP_REGION` | Set to `northamerica-northeast1`. |
 
 ## Local Development & Testing
 
-Copy [.env.example](.env.example) to `.env` (which is gitignored) and set your `DATABASE_URL` and `ADMIN_PASSWORD`:
+Copy [.env.example](.env.example) to `.env` (gitignored) and set your local `ADMIN_PASSWORD`:
 
 ```powershell
 Copy-Item .env.example .env
@@ -38,8 +43,25 @@ npm start
 - Public website: `http://localhost:3000/`
 - Admin dashboard: `http://localhost:3000/admin`
 
-Run the automated end-to-end API and authentication test suite:
+Run the automated end-to-end API, security header, and authentication test suite (uses local JSON fallback via `USE_LOCAL_STORE=true`):
 
 ```powershell
 npm test
 ```
+
+Test the production Docker container locally:
+
+```powershell
+docker build -t contractbonding-gcp .
+docker run --rm -p 8080:8080 -e ADMIN_PASSWORD=local-test-password contractbonding-gcp
+```
+
+## Deploying to Google Cloud (Montréal, Canada)
+
+Run the provisioning & deployment script from PowerShell after authenticating with `gcloud auth login`:
+
+```powershell
+.\deploy-gcp.ps1 -ProjectId <YOUR_GCP_PROJECT_ID>
+```
+
+On first run, the script enables the required APIs, creates the `northamerica-northeast1` Firestore Native database and Artifact Registry repository, and prints the exact `gcloud secrets create` commands to store your secrets in Montréal before deploying Cloud Run.
