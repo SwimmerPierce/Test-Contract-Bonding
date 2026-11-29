@@ -9,5 +9,6 @@ test-suite.js
 vercel.json
 .vercelignore
 deploy-gcp.ps1
+save-secrets.ps1
 cloudbuild.yaml
 *.log
