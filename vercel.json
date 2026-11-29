@@ -2,6 +2,26 @@
   "version": 2,
   "cleanUrls": true,
   "regions": ["yul1"],
+  "redirects": [
+    { "source": "/bid-bonds", "destination": "/bid-bonds-bc", "permanent": true },
+    { "source": "/performance-bonds", "destination": "/performance-and-payment-bonds", "permanent": true },
+    { "source": "/labor-material-bonds", "destination": "/performance-and-payment-bonds", "permanent": true },
+    { "source": "/maintenance-bonds", "destination": "/performance-and-payment-bonds", "permanent": true },
+    { "source": "/supply-bonds", "destination": "/performance-and-payment-bonds", "permanent": true },
+    { "source": "/subdivision-bonds", "destination": "/developer-subdivision-bonds", "permanent": true },
+    { "source": "/bonding-facility", "destination": "/first-time-contractor-bonding", "permanent": true },
+    { "source": "/license-and-permit-bonds", "destination": "/bc-electrical-gas-contractor-bond", "permanent": true },
+    { "source": "/guides", "destination": "/first-time-contractor-bonding", "permanent": true },
+    { "source": "/guides/bc-public-tender-bonding-guide", "destination": "/bid-bonds-bc", "permanent": true },
+    { "source": "/guides/first-time-bonding-facility-bc", "destination": "/first-time-contractor-bonding", "permanent": true },
+    { "source": "/guides/technical-safety-bc-bond", "destination": "/bc-electrical-gas-contractor-bond", "permanent": true },
+    { "source": "/guides/subcontractor-bonding-vancouver", "destination": "/burnaby-vancouver-surety-bonds", "permanent": true },
+    { "source": "/bond-information", "destination": "/#what-is-bonding", "permanent": true },
+    { "source": "/calculators", "destination": "/#calculator", "permanent": true },
+    { "source": "/contact", "destination": "/", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/admin",

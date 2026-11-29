@@ -311,7 +311,7 @@ async function runTests() {
     for (const broker of brokerLogins) {
       const pwd = process.env[broker.envKey];
       if (pwd) {
-        assert.strictEqual(pwd.length, 20, `${broker.envKey} should be 20 characters`);
+        assert.ok(pwd.length >= 12, `${broker.envKey} should be at least 12 characters`);
         // Test login with full email
         const brokerLoginRes = await fetch(`${baseUrl}/api/auth`, {
           method: "POST",

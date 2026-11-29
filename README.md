@@ -15,6 +15,7 @@ Full-stack website for **contractbonding.ca** with Trusted Broker Partner **Nexu
 - [lib/auth.js](lib/auth.js) — Constant-time password verification, HMAC-SHA256 session token signing, and Firestore-backed IP brute-force rate limiting (`auth_attempts`).
 - [lib/email.js](lib/email.js) — Transactional email notifications via Resend (`RESEND_API_KEY`).
 - [deploy-gcp.ps1](deploy-gcp.ps1) & [cloudbuild.yaml](cloudbuild.yaml) — Regional deployment automation pinned to `northamerica-northeast1` (Montréal, Canada).
+- [vercel.json](vercel.json) — Vercel routing, clean URLs, security headers, `/admin` rewrite, and legacy `contractbonding.ca` 301 SEO redirects.
 
 ## Environment Variables & Secrets (Google Cloud Secret Manager)
 
@@ -29,6 +30,7 @@ All production secrets should be stored in **Google Cloud Secret Manager** using
 | `ALERT_FROM_EMAIL` | Verified sender address (e.g., `alerts@contractbonding.ca`). |
 | `ALERT_TO_EMAILS` | Comma-separated internal alert recipients. |
 | `GCP_REGION` | Set to `northamerica-northeast1`. |
+| `GOOGLE_APPLICATION_CREDENTIALS_JSON` | Optional raw or base64-encoded GCP service account JSON key for Firestore persistence on Vercel serverless deployments. |
 
 ## Local Development & Testing
 
