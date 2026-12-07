@@ -17,3 +17,5 @@ test-suite.js
 .env
 .env.*
 !.env.example
+
+gemini.md
