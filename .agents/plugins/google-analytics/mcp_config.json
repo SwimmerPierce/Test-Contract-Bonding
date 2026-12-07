@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "analytics-mcp": {
+      "command": "C:\\Users\\ChaseAddison\\AppData\\Roaming\\Python\\Python314\\Scripts\\analytics-mcp.exe",
+      "args": ["--allow-write"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "C:\\Users\\ChaseAddison\\Documents\\GitHub\\Test-Contract-Bonding\\.secrets\\ga-mcp-service-account.json",
+        "GOOGLE_CLOUD_PROJECT": "gcloudprojects-contractbonding"
+      }
+    }
+  }
+}
