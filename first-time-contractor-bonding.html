@@ -152,6 +152,21 @@
     ]
   }
   </script>
+  <!-- Google Analytics 4 (Production Only) -->
+  <script>
+    (function () {
+      var h = window.location.hostname;
+      if (h !== "contractbonding.ca" && h !== "www.contractbonding.ca") return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", "G-SZY3TB0SC1");
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-SZY3TB0SC1";
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>

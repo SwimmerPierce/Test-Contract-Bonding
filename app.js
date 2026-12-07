@@ -10,6 +10,37 @@
 (function () {
   "use strict";
 
+  // GA4 analytics helpers (no-op unless gtag is loaded on production)
+  let activeCtaLocation = "direct";
+
+  function trackEvent(eventName, params) {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, params || {});
+    }
+  }
+
+  function getContractValueTier(amount) {
+    if (!amount || amount <= 0) return "not_specified";
+    if (amount < 100000) return "<$100k";
+    if (amount < 500000) return "$100k-$500k";
+    if (amount < 2000000) return "$500k-$2M";
+    return "$2M+";
+  }
+
+  function resolveCtaLocation(el) {
+    if (!el) return "direct";
+    const explicit = el.getAttribute("data-cta-location");
+    if (explicit) return explicit;
+    if (el.closest(".top-bar")) return "top_bar";
+    if (el.closest(".site-header")) return "header";
+    if (el.closest(".hero")) return "hero";
+    if (el.closest("#calculator, .calculator")) return "calculator";
+    if (el.closest(".site-footer, footer")) return "footer";
+    const section = el.closest("section[id]");
+    if (section && section.id) return section.id;
+    return el.id || "page_body";
+  }
+
   const navToggle = document.getElementById("nav-toggle");
   const primaryNav = document.getElementById("primary-nav");
 
@@ -80,6 +111,7 @@
 
   document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
+      activeCtaLocation = resolveCtaLocation(trigger);
       const modalId = trigger.getAttribute("data-open-modal");
       const bondType = trigger.getAttribute("data-bond-type");
       openModal(modalId, bondType);
@@ -194,6 +226,11 @@
     calcForm.addEventListener("submit", (event) => {
       event.preventDefault();
       updateCalculator();
+      trackEvent("calculator_complete", {
+        bond_type: CALC_TO_FORM_BOND_TYPE[calcTypeSelect ? calcTypeSelect.value : "contract"] || "Contract",
+        contract_value_tier: getContractValueTier(parseNumericInput(calcValueInput ? calcValueInput.value : 0)),
+        cta_location: "calculator",
+      });
     });
     if (calcValueInput) {
       formatNumberWithCommas(calcValueInput);
@@ -221,6 +258,13 @@
       const formattedAmount = amount > 0 ? `${formatCurrency(amount)} CAD` : "Not specified";
       const rateText = calcRateRange ? calcRateRange.textContent.trim() : "";
       const costText = calcCostRange ? calcCostRange.textContent.trim() : "";
+
+      activeCtaLocation = "calculator";
+      trackEvent("calculator_complete", {
+        bond_type: mappedBondType,
+        contract_value_tier: getContractValueTier(amount),
+        cta_location: "calculator",
+      });
 
       openModal("contact-modal", mappedBondType);
       pendingCalcAmount = amount > 0 ? amount : null;
@@ -397,6 +441,14 @@
         const submittedAmount = pendingCalcAmount;
         pendingCalcAmount = null;
 
+        trackEvent("generate_lead", {
+          form_type: "contact",
+          bond_type: bondType,
+          contract_value_tier: getContractValueTier(submittedAmount || 0),
+          cta_location: activeCtaLocation,
+          province: province,
+        });
+
         contactError.hidden = true;
         const summaryRows = [
           ["Reference #", savedLead.reference_id],
@@ -550,6 +602,14 @@
           website_url: websiteUrl,
         });
 
+        trackEvent("generate_lead", {
+          form_type: "apply",
+          bond_type: bondType,
+          contract_value_tier: getContractValueTier(amount),
+          cta_location: activeCtaLocation,
+          province: province,
+        });
+
         applyError.hidden = true;
         const summaryRows = [
           ["Reference #", savedLead.reference_id || refId],
@@ -657,6 +717,14 @@
           website_url: websiteUrl,
         });
 
+        trackEvent("checklist_download", {
+          form_type: "checklist",
+          bond_type: "Checklist",
+          contract_value_tier: "not_specified",
+          cta_location: activeCtaLocation,
+          province: province,
+        });
+
         checklistError.hidden = true;
         renderSummary(checklistSummary, [
           ["Reference #", savedLead.reference_id],
@@ -684,4 +752,13 @@
       }
     });
   }
+  // Track click-to-call phone link clicks
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      trackEvent("click_to_call", {
+        cta_location: resolveCtaLocation(link),
+        phone_number: (link.getAttribute("href") || "").replace(/^tel:/, ""),
+      });
+    });
+  });
 })();
