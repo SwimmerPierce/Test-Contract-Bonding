@@ -39,6 +39,27 @@ const MIME_TYPES = {
   ".woff2": "font/woff2",
 };
 
+const LEGACY_REDIRECTS = new Map([
+  ["/bid-bonds", "/bid-bonds-bc"],
+  ["/performance-bonds", "/performance-and-payment-bonds"],
+  ["/labor-material-bonds", "/performance-and-payment-bonds"],
+  ["/maintenance-bonds", "/performance-and-payment-bonds"],
+  ["/supply-bonds", "/performance-and-payment-bonds"],
+  ["/subdivision-bonds", "/developer-subdivision-bonds"],
+  ["/bonding-facility", "/first-time-contractor-bonding"],
+  ["/license-and-permit-bonds", "/bc-electrical-gas-contractor-bond"],
+  ["/guides", "/first-time-contractor-bonding"],
+  ["/guides/bc-public-tender-bonding-guide", "/bid-bonds-bc"],
+  ["/guides/first-time-bonding-facility-bc", "/first-time-contractor-bonding"],
+  ["/guides/technical-safety-bc-bond", "/bc-electrical-gas-contractor-bond"],
+  ["/guides/subcontractor-bonding-vancouver", "/burnaby-vancouver-surety-bonds"],
+  ["/bond-information", "/#what-is-bonding"],
+  ["/calculators", "/#calculator"],
+  ["/contact", "/"],
+  ["/privacy-policy", "/privacy"],
+  ["/terms-of-service", "/terms"],
+]);
+
 const BLOCKED_PREFIXES = ["/api", "/lib", "/notes", "/node_modules", "/scripts"];
 const BLOCKED_EXACT_PATHS = new Set([
   "/package.json",
@@ -117,6 +138,14 @@ function createServer() {
     }
     if (pathname === "/api/auth") {
       return authHandler(req, res);
+    }
+
+    const normalizedRedirectKey = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+    const redirectTarget = LEGACY_REDIRECTS.get(normalizedRedirectKey);
+    if (redirectTarget) {
+      res.statusCode = 301;
+      res.setHeader("Location", redirectTarget);
+      return res.end();
     }
 
     if (isBlockedPath(pathname)) {

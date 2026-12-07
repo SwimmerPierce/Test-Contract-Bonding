@@ -23,7 +23,7 @@ param(
   [string]$ServiceName = "contractbonding-web"
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 
 Write-Host "==> Setting active GCP project to $ProjectId..." -ForegroundColor Cyan
 gcloud config set project $ProjectId
@@ -105,6 +105,7 @@ if ($missingSecrets.Count -gt 0) {
 $imageUri = "$Region-docker.pkg.dev/$ProjectId/$repoName/web:latest"
 Write-Host "==> Building container image in $Region via Cloud Build..." -ForegroundColor Cyan
 gcloud builds submit --region=$Region --tag=$imageUri .
+if ($LASTEXITCODE -ne 0) { throw "Cloud Build failed with exit code $LASTEXITCODE" }
 
 Write-Host "==> Deploying $ServiceName to Cloud Run ($Region)..." -ForegroundColor Cyan
 gcloud run deploy $ServiceName `
@@ -115,10 +116,11 @@ gcloud run deploy $ServiceName `
   --min-instances=0 `
   --max-instances=3 `
   --port=8080 `
-  --set-env-vars="NODE_ENV=production,GCP_REGION=$Region,ALERT_FROM_EMAIL=alerts@contractbonding.ca,ALERT_TO_EMAILS=info@nexusinsurancebrokers.com" `
+  --set-env-vars="^|^NODE_ENV=production|GCP_REGION=$Region|ALERT_FROM_EMAIL=Contract Bonding Portal <alerts@contractbonding.ca>|ALERT_TO_EMAILS=chase@nexusinsurancebrokers.com,ken@nexusinsurancebrokers.com" `
   --set-secrets="ADMIN_PASSWORD=ADMIN_PASSWORD:latest,ADMIN_PASSWORD_CHASE=ADMIN_PASSWORD_CHASE:latest,ADMIN_PASSWORD_KEN=ADMIN_PASSWORD_KEN:latest,ADMIN_PASSWORD_NATHAN=ADMIN_PASSWORD_NATHAN:latest,SESSION_SECRET=SESSION_SECRET:latest,RESEND_API_KEY=RESEND_API_KEY:latest"
+if ($LASTEXITCODE -ne 0) { throw "Cloud Run deploy failed with exit code $LASTEXITCODE" }
 
 Write-Host ""
-Write-Host "==> Deployment complete! To map your custom domain in $Region:" -ForegroundColor Green
+Write-Host "==> Deployment complete! To map your custom domain in ${Region}:" -ForegroundColor Green
 Write-Host "  gcloud beta run domain-mappings create --service=$ServiceName --domain=contractbonding.ca --region=$Region"
 Write-Host "  gcloud beta run domain-mappings create --service=$ServiceName --domain=www.contractbonding.ca --region=$Region"
