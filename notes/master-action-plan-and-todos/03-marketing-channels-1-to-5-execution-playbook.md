@@ -80,7 +80,8 @@ This playbook breaks down **Channels 1–5** into executable sub-tasks, outreach
 | `/calgary-edmonton-surety-bonds` | `surety bond broker Calgary Edmonton Alberta` | **Construction & Surety Bonds Across Calgary, Edmonton & Alberta** *(Launch only once AIC individual licence or AIC broker routing is live)* | `Contract` |
 
 - [x] **2.3 Publish [robots.txt](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/robots.txt), [sitemap.xml](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/sitemap.xml), and `InsuranceAgency` JSON-LD Schema** (see [05-missed-items-and-operational-readiness-todo.md](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/notes/master-action-plan-and-todos/05-missed-items-and-operational-readiness-todo.md)).
-  - [ ] **[Human / Post-Build Action]:** Uncomment each SEO page URL in [sitemap.xml](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/sitemap.xml) as pages are built and broker-approved.
+  - [x] Uncommented all 6 BC/general SEO pages + `/calculators` in [sitemap.xml](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/sitemap.xml) and linked them from [index.html](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/index.html).
+  - [ ] **[Human / Post-Build Action]:** Uncomment the 2 Alberta SEO pages (`/alberta-prepaid-contractor-bond`, `/calgary-edmonton-surety-bonds`) in [sitemap.xml](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/sitemap.xml) once AIC licensing/routing and Broker Review are signed off.
 - [ ] **2.4 [Human Action] Optimize Nexus Google Business Profile:** Verify Nexus's Burnaby GBP (`#101 – 4268 Lozells Avenue`), add **Surety Bonds / Construction Bonding** as secondary categories/services, upload real office/team photos, and link to `contractbonding.ca` (or Nexus's surety page) once live.
 
 ---
@@ -98,7 +99,9 @@ This playbook breaks down **Channels 1–5** into executable sub-tasks, outreach
   - **Ad Group 4 — Developer Subdivision Bonds:** `"subdivision bond bc"`, `"developer surety bond vancouver"`, `"replace letter of credit surety bond"` -> Landing URL: `/developer-subdivision-bonds`
 - [ ] **3.4 [Human Action] Apply Master Negative Keyword List Before Turning On Spend:**
   - `-bail`, `-jail`, `-prison`, `-court`, `-immigration`, `-fidelity`, `-employee dishonesty`, `-janitorial`, `-cleaning`, `-title`, `-motor vehicle`, `-car`, `-notary`, `-us`, `-usa`, `-texas`, `-california`, `-definition`, `-meaning`, `-wikipedia`, `-template`, `-free`, `-jobs`, `-career`, `-salary`
-- [ ] **3.5 [Human Action] Set Up Conversion Tracking:** Fire Google Ads conversion events only on successful `POST /api/leads` form completion (Contact Us, Apply Now, Checklist Download) and `tel:6044202501` clicks.
+- [ ] **3.5 Set Up Google Ads Conversion Tracking:**
+  - [x] Installed production-gated GA4 (`G-SZY3TB0SC1`) across all 12 public HTML pages and wired Key Events (`generate_lead`, `checklist_download`, `click_to_call`) in [app.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/app.js) (calculator clicks/opens excluded from conversions).
+  - [ ] **[Human Action]:** Link GA4 Key Events (`generate_lead`, `checklist_download`, `click_to_call`) into Google Ads (or install an `AW-` conversion tag) once Google Ads is active.
 
 ---
 
@@ -106,7 +109,9 @@ This playbook breaks down **Channels 1–5** into executable sub-tasks, outreach
 
 ### Sub-Tasks Checklist
 - [x] **4.0 Prepared 1-Page Surety Ratio Cheat Sheet, Target Tracker & Outreach Pitches:** [notes/channel-4-cpa-banker-network/01-surety-ratio-cheat-sheet-and-outreach-pack.md](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/notes/channel-4-cpa-banker-network/01-surety-ratio-cheat-sheet-and-outreach-pack.md).
-- [ ] **4.1 [Human Action] Build a Target List of 20 Construction-Focused CPA Firms & 15 Commercial Bankers/Credit Union Managers** across Burnaby, Vancouver, Surrey, Langley, Calgary, and Edmonton (focusing on mid-market accounting firms serving trades & GCs, plus commercial account managers at Vancity, Coast Capital, ATB Financial, RBC, BMO, TD).
+- [ ] **4.1 Build a Target List of 20 Construction-Focused CPA Firms & 15 Commercial Bankers/Credit Union Managers** across Burnaby, Vancouver, Surrey, Langley, Calgary, and Edmonton (focusing on mid-market accounting firms serving trades & GCs, plus commercial account managers at Vancity, Coast Capital, ATB Financial, RBC, BMO, TD).
+  - [x] Built [scrape_cpabc_firms.py](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/notes/channel-4-cpa-banker-network/scrape_cpabc_firms.py) and exported **2,119 CPABC firms** + **3,304 practitioners** across the Lower Mainland/Fraser Valley with enrichment criteria in [notes/channel-4-cpa-banker-network/](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/notes/channel-4-cpa-banker-network/).
+  - [ ] **[Human Action]:** Shortlist the top 20 construction CPAs from the scraped CSVs and compile 15 commercial bankers/credit union managers.
 - [ ] **4.2 [Human Broker Review] Review & Print/Export the Co-Branded 1-Page CPA/Banker Cheat Sheet:** Summarize typical surety underwriter thresholds (*Compilation/Notice-to-Reader limits ~$250k–$500k vs. Review Engagement needed for $1M+ facilities*, `10%` net working capital & equity rules of thumb, and WIP schedule format).
 - [ ] **4.3 [Human Action] Send the Two-Way Referral Pitch (Email + 15-Minute Coffee Meeting):**
 

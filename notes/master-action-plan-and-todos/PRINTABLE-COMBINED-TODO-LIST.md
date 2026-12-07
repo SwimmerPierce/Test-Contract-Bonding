@@ -1,8 +1,8 @@
 # Combined Printable To-Do List — `contractbonding.ca` Launch & Growth
 
 **Source:** Consolidated from all open (unchecked) action items across `notes/`  
-**Total Open Tasks:** 27 (grouped by Task Type, ordered by Priority Order `P1` → `P27`)  
-**Total Estimated Time:** 1,445 minutes (~24.1 hours across all 5 roles)
+**Total Open Tasks:** 25 *(2 fully completed `[x]`: `P5`, `P7`; 5 partially completed)*  
+**Total Estimated Remaining Time:** 1,300 minutes (~21.7 hours across all 5 roles)
 
 > **Priority Order Rule:** Highest priority (`P1`) = lowest estimated time + highest launch importance (`Very High` / `High`). Lowest priority (`P27`) = highest estimated time + lowest launch importance (`Low`).  
 > **Launch Importance Rubric:**  
@@ -18,10 +18,10 @@
 | Task Type | Tasks | Total Time (min) | Highest Priority |
 | :--- | :---: | :---: | :---: |
 | **1. Legal Review** | 5 | 290 min | `P4` |
-| **2. System Admin Review** | 6 | 195 min | `P3` |
+| **2. System Admin Review** | 4 *(2 done)* | 110 min | `P3` |
 | **3. Broker Review** | 6 | 210 min | `P1` |
-| **4. Web Dev Review** | 4 | 165 min | `P10` |
-| **5. Marketing Review** | 6 | 585 min | `P17` |
+| **4. Web Dev Review** | 4 | 135 min | `P10` |
+| **5. Marketing Review** | 6 | 555 min | `P17` |
 
 ---
 
@@ -100,61 +100,59 @@
 
 ## 2. System Admin Review
 
-### [ ] Task: Set `/admin` Broker Passwords in Vercel & Create `"CB-WEB"` CRM Tag
+### [ ] Task: Share `/admin` Broker Passwords & Create `"CB-WEB"` CRM Tag *(Vercel Env Vars Done)*
 - **Task Type:** System Admin Review
 - **Priority Order:** `P3`
-- **Estimated Time:** 15 min
+- **Estimated Time:** 10 min remaining *(was 15 min)*
 - **Estimated Difficulty:** Easy
 - **Estimated Importance to Launch:** Very High *(needed to launch; blocks broker lead access and supervision trail)*
-- **Task Description:** Configure `ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, `ADMIN_PASSWORD_NATHAN` (and optional master `ADMIN_PASSWORD`) in Vercel Production Environment Variables, distribute credentials, and add the `"CB-WEB"` tag in Nexus's CRM/BMS.
+- **Task Description:** Share `/admin` credentials with Ken (Level 3 Nominee) and Nathan, and add the `"CB-WEB"` source tracking tag in Nexus's CRM/BMS.
 - **Sub-Tasks:**
-  - [ ] Add `ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, and `ADMIN_PASSWORD_NATHAN` to Vercel Project Settings -> Environment Variables
+  - [x] Add `ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, `ADMIN_PASSWORD_NATHAN`, `ADMIN_PASSWORD`, and `SESSION_SECRET` to Vercel Production Environment Variables (`contract-bonding-site`)
   - [ ] Securely share `/admin` login credentials with Ken (Level 3 Nominee) and Nathan
   - [ ] Create `"CB-WEB"` source tracking tag in Nexus's CRM / BMS
 
 ---
 
-### [ ] Task: Provision Neon Postgres in Canada (`aws-ca-central-1`) & Verify Vercel Region (`yul1`)
+### [x] Task: Pin Hosting & Database to Canada *(Superseded Neon with Firestore `northamerica-northeast1` + Vercel `yul1`)*
 - **Task Type:** System Admin Review
 - **Priority Order:** `P5`
-- **Estimated Time:** 30 min
+- **Estimated Time:** 0 min remaining *(completed)*
 - **Estimated Difficulty:** Medium
-- **Estimated Importance to Launch:** Very High *(needed to launch; blocks `privacy.html` residency sign-off and live lead storage)*
-- **Task Description:** Provision the production Neon Postgres database in AWS Canada (Central) — `ca-central-1` (Montréal), update `DATABASE_URL` in Vercel, and verify Vercel Functions run in `yul1` (Montréal).
+- **Estimated Importance to Launch:** Very High
+- **Task Description:** Migrated `lib/db.js` to Google Cloud Firestore (`northamerica-northeast1` Montréal), configured `GOOGLE_APPLICATION_CREDENTIALS_JSON` and `GOOGLE_CLOUD_PROJECT` in Vercel production (`contract-bonding-site`), and pinned `vercel.json` to `yul1` (Montréal). *(Legacy `NEON_*`/`POSTGRES_*` env vars remain in Vercel and can be pruned.)*
 - **Sub-Tasks:**
-  - [ ] Create production Neon Postgres project in `aws-ca-central-1` (Montréal) at `console.neon.tech`
-  - [ ] Update `DATABASE_URL` in Vercel Project Settings -> Environment Variables
-  - [ ] Verify `ensureSchema()` initializes `surety_leads` and `auth_attempts` tables
-  - [ ] Verify Vercel Project Settings -> Functions -> Function Region displays `Montréal, Canada (yul1)` (or plan default)
+  - [x] *(Superseded Neon Postgres)* Migrate `lib/db.js` to Google Cloud Firestore (`northamerica-northeast1` Montréal)
+  - [x] Configure `GOOGLE_APPLICATION_CREDENTIALS_JSON` and `GOOGLE_CLOUD_PROJECT` in Vercel Production Environment Variables
+  - [x] Pin Vercel Serverless Functions to `yul1` (Montréal) in `vercel.json`
 
 ---
 
-### [ ] Task: Configure Resend (`resend.com`), SPF/DKIM/DMARC DNS & Test Live Lead Email
+### [ ] Task: Finish Resend DMARC DNS & Test Live Lead Email *(SPF/DKIM & Vercel Env Vars Done)*
 - **Task Type:** System Admin Review
 - **Priority Order:** `P6`
-- **Estimated Time:** 30 min
+- **Estimated Time:** 10 min remaining *(was 30 min)*
 - **Estimated Difficulty:** Medium
 - **Estimated Importance to Launch:** Very High *(needed to launch; blocks instant lead alerts and `privacy.html` email residency verification)*
-- **Task Description:** Create/verify the Resend account for `contractbonding.ca` (or `mail.contractbonding.ca`), configure SPF/DKIM/DMARC DNS records, set Resend environment variables in Vercel and local `.env`, and verify test lead email delivery.
+- **Task Description:** Add `_dmarc.contractbonding.ca` TXT record and verify live test lead email delivery to inbox.
 - **Sub-Tasks:**
-  - [ ] Create/verify Resend account (`resend.com`) and verify `contractbonding.ca` (or `mail.contractbonding.ca`) with SPF, DKIM, and DMARC DNS records
-  - [ ] Set `RESEND_API_KEY`, `ALERT_TO_EMAILS`, and `ALERT_FROM_EMAIL` in Vercel Environment Variables and local `.env`
-  - [ ] Submit one test lead and verify both internal broker alert and applicant confirmation email arrive in inbox (not spam)
+  - [x] Verify `send.contractbonding.ca` SPF (`TXT`/`MX`) and DKIM (`resend._domainkey.contractbonding.ca`) in live DNS
+  - [x] Set `RESEND_API_KEY`, `ALERT_TO_EMAILS`, and `ALERT_FROM_EMAIL` in Vercel Production Environment Variables (`contract-bonding-site`)
+  - [ ] Add `_dmarc.contractbonding.ca` TXT record and submit one live test lead to verify both internal broker alert and applicant confirmation email arrive in inbox (not spam)
 
 ---
 
-### [ ] Task: Configure Production Custom Domain (`contractbonding.ca`), DNS Cutover & Search Console
+### [x] Task: Configure Production Custom Domain (`contractbonding.ca`), DNS Cutover & Search Console
 - **Task Type:** System Admin Review
 - **Priority Order:** `P7`
-- **Estimated Time:** 30 min
+- **Estimated Time:** 0 min remaining *(completed)*
 - **Estimated Difficulty:** Medium
-- **Estimated Importance to Launch:** Very High *(final go-live cutover; blocks Google Ads domain verification and SEO indexing)*
-- **Task Description:** After Stage 0 legal execution and `privacy.html`/`terms.html` broker sign-off, point `contractbonding.ca` CIRA DNS records to Vercel, enable HTTPS/www canonical redirect, verify analytics, and submit `sitemap.xml` in Google Search Console.
+- **Estimated Importance to Launch:** Very High
+- **Task Description:** Configured `contractbonding.ca` custom domain, HTTPS/`www`/`.com` `301` redirects in Vercel (`contract-bonding-site`), CIRA DNS (`ns1.vercel-dns.com`), Google Search Console TXT verification, and `sitemap.xml` submission in GSC. *(Note: Confirm Stage 0 legal execution & `privacy.html`/`terms.html` broker sign-off separately under `P1`, `P2`, `P8`.)*
 - **Sub-Tasks:**
-  - [ ] Confirm Stage 0 legal agreements are signed and `privacy.html` & `terms.html` are broker-approved (hard blocker gate)
-  - [ ] Configure `contractbonding.ca` custom domain and HTTPS/www canonical redirect in Vercel
-  - [ ] Point CIRA domain DNS records to Vercel and verify domain ownership in Google Search Console (TXT record)
-  - [ ] Verify `@vercel/analytics` in Vercel dashboard and submit `sitemap.xml` in Google Search Console
+  - [x] Configure `contractbonding.ca` custom domain and HTTPS/`www`/`.com` `301` canonical redirects in Vercel
+  - [x] Point CIRA domain DNS records (`ns1.vercel-dns.com`) to Vercel and verify domain ownership in Google Search Console (TXT record)
+  - [x] Install production-gated GA4 (`G-SZY3TB0SC1`) and submit `sitemap.xml` in Google Search Console
 
 ---
 
@@ -197,7 +195,7 @@
 - **Task Description:** Have a licensed Nexus Level 3 broker review `privacy.html`, confirm whether a named Designated Privacy Officer should be listed alongside `info@nexusinsurancebrokers.com`, and verify production cloud/email hosting regions.
 - **Sub-Tasks:**
   - [ ] Confirm whether a named Designated Privacy Officer should be listed alongside `info@nexusinsurancebrokers.com`
-  - [ ] Verify production cloud/email data residency (`yul1` Montréal, `aws-ca-central-1`, Resend) matches `privacy.html`
+  - [ ] Update `privacy.html` Cloud Run wording to reflect actual live stack (`Vercel yul1 Montréal`, `Google Cloud Firestore northamerica-northeast1`, `Resend`, `GA4 G-SZY3TB0SC1`)
   - [ ] Grant Level 3 broker sign-off on `privacy.html`
 
 ---
@@ -275,31 +273,32 @@
 
 ## 4. Web Dev Review
 
-### [ ] Task: Uncomment Approved Pages in `sitemap.xml` & Link from Navigation/Footer
+### [ ] Task: Uncomment Approved Alberta Pages in `sitemap.xml` *(BC Pages & `/calculators` Done)*
 - **Task Type:** Web Dev Review
 - **Priority Order:** `P10`
-- **Estimated Time:** 15 min
+- **Estimated Time:** 5 min remaining *(was 15 min)*
 - **Estimated Difficulty:** Easy
-- **Estimated Importance to Launch:** High *(needed for `/privacy` and `/terms` indexing at launch; SEO pages follow incrementally)*
-- **Task Description:** Uncomment `/privacy`, `/terms`, and each of the 8 SEO landing page URLs in `sitemap.xml` (and add nav/footer links in `index.html`) strictly after their corresponding Broker Review and Licensing Gate sign-offs.
+- **Estimated Importance to Launch:** High *(Alberta SEO pages follow AIC gate; `/privacy` & `/terms` intentionally stay `noindex, follow`)*
+- **Task Description:** Uncomment the 2 Alberta SEO landing page URLs in `sitemap.xml` strictly after their Broker Review and AIC Licensing Gate sign-offs.
 - **Sub-Tasks:**
-  - [ ] Uncomment `/privacy` and `/terms` in `sitemap.xml` once Broker Review is signed off
-  - [ ] Uncomment each approved SEO page URL in `sitemap.xml` as Broker Review (and Alberta AIC Licensing Gate) completes
-  - [ ] Link approved SEO pages from `index.html` navigation/footer as appropriate
+  - [x] Keep `/privacy` and `/terms` as `noindex, follow` (intentionally excluded from `sitemap.xml` per GSC SEO audit)
+  - [x] Uncomment all 6 BC/general SEO pages + `/calculators` in `sitemap.xml` and link them from `index.html`
+  - [ ] Uncomment the 2 Alberta SEO pages (`/alberta-prepaid-contractor-bond`, `/calgary-edmonton-surety-bonds`) in `sitemap.xml` after Broker Review and AIC Licensing Gate complete
 
 ---
 
-### [ ] Task: Configure Google Ads Conversion Tracking (`POST /api/leads` & `tel:6044202501`)
+### [ ] Task: Link GA4 Conversions into Google Ads *(GA4 Key Events Already Live)*
 - **Task Type:** Web Dev Review
 - **Priority Order:** `P15`
-- **Estimated Time:** 30 min
+- **Estimated Time:** 10 min remaining *(was 30 min)*
 - **Estimated Difficulty:** Medium
 - **Estimated Importance to Launch:** Medium *(blocks Channel 3 Google Ads launch; does not block site launch)*
-- **Task Description:** Install Google Ads conversion tracking events firing strictly on successful `POST /api/leads` form submissions (Contact Us, Apply Now, Checklist Download) and `tel:6044202501` clicks — explicitly excluding calculator clicks or modal opens.
+- **Task Description:** GA4 (`G-SZY3TB0SC1`) Key Events (`generate_lead`, `checklist_download`, `click_to_call`) are already wired in `app.js`; link them into Google Ads (or install an `AW-` tag) once Google Ads is active.
 - **Sub-Tasks:**
-  - [ ] Fire conversion event on `POST /api/leads` success across `#contact-form`, `#apply-form`, and `#checklist-form`
-  - [ ] Fire conversion event on `tel:6044202501` clicks
-  - [ ] Verify calculator button clicks and modal opens are NOT counted as conversions
+  - [x] Fire GA4 `generate_lead` and `checklist_download` events on `POST /api/leads` success across `#contact-form`, `#apply-form`, and `#checklist-form`
+  - [x] Fire GA4 `click_to_call` event on `tel:6044202501` clicks
+  - [x] Exclude calculator button clicks and modal opens from conversion Key Events
+  - [ ] Import GA4 Key Events into Google Ads (or add `AW-` conversion tag) once Google Ads account is verified
 
 ---
 
@@ -404,14 +403,15 @@
 
 ---
 
-### [ ] Task: Build & Outreach to Construction CPA & Commercial Banker Network (Channel 4)
+### [ ] Task: Shortlist CPAs & Outreach to Construction CPA & Commercial Banker Network (Channel 4)
 - **Task Type:** Marketing Review
 - **Priority Order:** `P27`
-- **Estimated Time:** 180 min
+- **Estimated Time:** 150 min remaining *(was 180 min)*
 - **Estimated Difficulty:** Medium
 - **Estimated Importance to Launch:** Low *(post-launch Channel 4 flywheel; does not block site launch)*
-- **Task Description:** Populate the target list of 20 construction-focused CPA firms and 15 commercial bankers across Metro Vancouver, Calgary, and Edmonton, send two-way referral pitches, book 15-minute coffees, and log referring partners in `/admin`.
+- **Task Description:** Shortlist 20 construction-focused CPA firms from the scraped CPABC dataset (2,119 firms / 3,304 practitioners) and compile 15 commercial bankers across Metro Vancouver, Calgary, and Edmonton, send two-way referral pitches, book 15-minute coffees, and log referring partners in `/admin`.
 - **Sub-Tasks:**
-  - [ ] Populate named list of 20 construction CPAs and 15 commercial bankers (Vancity, Coast Capital, ATB Financial, RBC, BMO, TD)
+  - [x] Scrape CPABC firm directory (`scrape_cpabc_firms.py`) and export 2,119 firms / 3,304 practitioners across Lower Mainland & Fraser Valley
+  - [ ] Shortlist 20 construction CPAs from scraped CSVs and compile 15 commercial bankers (Vancity, Coast Capital, ATB Financial, RBC, BMO, TD)
   - [ ] Send two-way referral pitch emails with the 1-Page Surety Ratio Cheat Sheet and book 15-minute coffee meetings
   - [ ] Log referring CPAs/bankers in `/admin` `admin_notes` to track reciprocation

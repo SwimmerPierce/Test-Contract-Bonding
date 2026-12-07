@@ -32,9 +32,9 @@ When setting up `contractbonding.ca` DNS (at your registrar, e.g. CIRA/Cloudflar
 ## Section 1: Instant Email Alerts in `api/leads.js` (Zero-Dependency Resend / Postmark Integration)
 
 ### Todo Checklist
-- [x] **1.1 Choose Transactional Email Provider:** Implemented zero-dependency **Resend** (`resend.com`) HTTP API helper in [lib/email.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/lib/email.js) using native Node 20 `fetch()`.
-  - [ ] **[Human Action]:** Verify `contractbonding.ca` (or `mail.contractbonding.ca`) domain with SPF/DKIM/DMARC records in `resend.com`.
-- [ ] **1.2 [Human Action] Configure New Environment Variables** in `.env` (template updated in [.env.example](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/.env.example)) and Vercel Project Settings -> Environment Variables:
+- [x] **1.1 Choose Transactional Email Provider:** Implemented zero-dependency **Resend** (`resend.com`) HTTP API helper in [lib/email.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/lib/email.js) using native Node 20 `fetch()`, and verified Resend SPF (`send.contractbonding.ca` TXT/MX) and DKIM (`resend._domainkey.contractbonding.ca`) in live DNS.
+  - [ ] **[Human Action]:** Add `_dmarc.contractbonding.ca` TXT record and submit one live test lead to verify inbox delivery (not spam).
+- [x] **1.2 Configure New Environment Variables** in Vercel Production (`contract-bonding-site`) — `RESEND_API_KEY`, `ALERT_TO_EMAILS`, and `ALERT_FROM_EMAIL` are set (also documented in [.env.example](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/.env.example)):
   - `RESEND_API_KEY` (secret API key)
   - `ALERT_TO_EMAILS` (comma-separated, e.g., `chase@nexusinsurancebrokers.com,father@nexusinsurancebrokers.com`)
   - `ALERT_FROM_EMAIL` (e.g., `Contract Bonding Portal <alerts@contractbonding.ca>`)
@@ -156,12 +156,11 @@ module.exports = { sendLeadNotifications };
 ## Section 2: Pin Hosting & Database to Canada (Reducing PIPA Cross-Border Exposure)
 
 ### Todo Checklist
-- [ ] **2.1 [Human Action] Provision Neon Postgres in `aws-ca-central-1` (Montreal, Canada):**
-  1. In Vercel Marketplace / Neon Console (`console.neon.tech`), create the production database choosing **Region: AWS Canada (Central) — `ca-central-1` (Montreal)**.
-  2. Update `DATABASE_URL` in Vercel Project Settings -> Environment Variables to the new Canadian Neon connection string.
-  3. Re-run `npm test` or hit `/api/leads` so `ensureSchema()` initializes `surety_leads` & `auth_attempts` cleanly in the Canadian database (or migrate existing test records if needed).
+- [x] **2.1 *(Superseded Neon Postgres)* Configure Google Cloud Firestore in `northamerica-northeast1` (Montréal, Canada):**
+  1. Migrated [lib/db.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/lib/db.js) from Neon Postgres to **Google Cloud Firestore** (`northamerica-northeast1` Montréal).
+  2. Configured `GOOGLE_APPLICATION_CREDENTIALS_JSON` and `GOOGLE_CLOUD_PROJECT` in Vercel Production Environment Variables (`contract-bonding-site`). *(Legacy `NEON_*`/`POSTGRES_*` env vars remain in Vercel and can be pruned.)*
 - [x] **2.2 Pin Vercel Serverless Functions to Montréal (`yul1`) & Add Security Headers in [vercel.json](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/vercel.json):**
-  - [ ] **[Human Action]:** Verify `Montréal, Canada (yul1)` region in Vercel Project Settings -> Functions. *(Note: Vercel's Canadian compute region is `yul1` in Montréal / `ca-central-1`. The identifier `yyz1` is invalid in Vercel and causes build failure `Invalid region selector: "yyz1"`).*
+  - *(Note: Vercel's Canadian compute region is `yul1` in Montréal / `ca-central-1`. The identifier `yyz1` is invalid in Vercel and causes build failure `Invalid region selector: "yyz1"`).*
 
 ```json
 {
@@ -224,7 +223,8 @@ ALTER TABLE surety_leads ADD COLUMN IF NOT EXISTS supervising_agent VARCHAR(100)
 - [x] **3-Broker Logins Configured:** Configured distinct logins for `chase@nexusinsurancebrokers.com`, `ken@nexusinsurancebrokers.com`, and `nathan@nexusinsurancebrokers.com` (also accepting shorthand usernames `chase`, `ken`, and `nathan`), backed by individual 20-character secure passwords stored in local [.env](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/.env) (`ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, `ADMIN_PASSWORD_NATHAN`) with timing-safe HMAC token signing and legacy fallback (`ADMIN_PASSWORD`).
 - [x] **Anti-Reconnaissance UI Hardening:** Dedicated Username input section in `/admin` with zero information disclosure (no exposed authorized user enumeration chips and no disclosure of the 20-character password length policy).
 - [x] Added IP + Postgres-backed `auth_attempts` (with local Map fallback) failed-login counter returning `HTTP 429 Too Many Requests` (`Retry-After: 900`) after **5 failed attempts within 15 minutes**.
-- [ ] **[Human Action]:** Set `ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, and `ADMIN_PASSWORD_NATHAN` in Vercel Project Settings -> Environment Variables and share credentials with Ken (Level 3 Nominee) and Nathan.
+- [x] Configured `ADMIN_PASSWORD_CHASE`, `ADMIN_PASSWORD_KEN`, `ADMIN_PASSWORD_NATHAN`, `ADMIN_PASSWORD`, and `SESSION_SECRET` in Vercel Production Environment Variables (`contract-bonding-site`).
+- [ ] **[Human Action]:** Share `/admin` credentials with Ken (Level 3 Nominee) and Nathan.
 - [x] Shortened `SESSION_TTL_SECONDS` in [lib/auth.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/lib/auth.js) from 7 days to **12 hours** (`60 * 60 * 12`).
 
 ### 3.3 Anti-Spam Protection on `POST /api/leads` ([api/leads.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/api/leads.js))
