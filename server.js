@@ -54,7 +54,6 @@ const LEGACY_REDIRECTS = new Map([
   ["/guides/technical-safety-bc-bond", "/bc-electrical-gas-contractor-bond"],
   ["/guides/subcontractor-bonding-vancouver", "/burnaby-vancouver-surety-bonds"],
   ["/bond-information", "/#what-is-bonding"],
-  ["/calculators", "/#calculator"],
   ["/contact", "/"],
   ["/privacy-policy", "/privacy"],
   ["/terms-of-service", "/terms"],

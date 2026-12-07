@@ -102,6 +102,7 @@ async function runTests() {
     );
 
     const seoSlugs = [
+      "calculators",
       "bc-electrical-gas-contractor-bond",
       "alberta-prepaid-contractor-bond",
       "bid-bonds-bc",

@@ -17,7 +17,6 @@
     { "source": "/guides/technical-safety-bc-bond", "destination": "/bc-electrical-gas-contractor-bond", "permanent": true },
     { "source": "/guides/subcontractor-bonding-vancouver", "destination": "/burnaby-vancouver-surety-bonds", "permanent": true },
     { "source": "/bond-information", "destination": "/#what-is-bonding", "permanent": true },
-    { "source": "/calculators", "destination": "/#calculator", "permanent": true },
     { "source": "/contact", "destination": "/", "permanent": true },
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/terms-of-service", "destination": "/terms", "permanent": true }
