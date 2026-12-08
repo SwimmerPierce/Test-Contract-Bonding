@@ -60,7 +60,7 @@ Your initial 8-bullet summary covered the core site, backend, cross-sell, SEO/ou
   - [x] Added `InsuranceAgency` **JSON-LD structured data** to [index.html](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/index.html) containing Nexus's exact Burnaby NAP and `contractbonding.ca` URL.
   - [x] Verified `@vercel/analytics` in [package.json#L13](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/package.json#L13) and verified `npm test` (`test-suite.js`) passes after edits.
   - [x] Configured `contractbonding.ca` custom domain, HTTPS/`www`/`.com` `301` redirects in Vercel (`contract-bonding-site`), CIRA DNS (`ns1.vercel-dns.com`), Google Search Console verification TXT record, `sitemap.xml` submission in GSC (with 6 BC/general SEO pages + `/calculators` live), 17 legacy 301 redirects in [vercel.json](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/vercel.json) & [server.js](file:///C:/Users/ChaseAddison/Documents/GitHub/Test-Contract-Bonding/server.js), and production-gated GA4 (`G-SZY3TB0SC1`) across all 12 public HTML files.
-  - [ ] **[Human Action]:** Have a licensed Nexus Level 3 broker sign off on `privacy.html` & `terms.html` (updating `privacy.html` Cloud Run wording to Vercel + GA4 first) and execute the Stage 0 ownership agreement.
+  - [ ] **[Human Action]:** Have a licensed Nexus Level 3 broker sign off on the streamlined `privacy.html` & `terms.html` and execute the Stage 0 ownership agreement.
 
 ## 9. Prepare Your Post-Lead "Underwriting Intake & Cross-Sell Packet" — *CONVERSION READY*
 - **Why Missed:** A website lead only turns into commission if you can move the contractor through surety underwriting faster than competing brokers.

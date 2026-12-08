@@ -93,13 +93,27 @@ async function runTests() {
     const privacyRes = await fetch(`${baseUrl}/privacy`);
     assert.strictEqual(privacyRes.status, 200, "/privacy should return 200");
     const privacyHtml = await privacyRes.text();
-    assert.ok(privacyHtml.includes("AB PIPA s. 13.1"), "/privacy should include AB PIPA cross-border disclosure");
+    assert.ok(privacyHtml.includes("United States"), "/privacy should disclose cross-border US processing");
     assert.ok(
       privacyHtml.includes("info@nexusinsurancebrokers.com") &&
-        privacyHtml.includes("northamerica-northeast1") &&
         !privacyHtml.includes("Chase Pierce Addison"),
-      "/privacy should list confirmed Privacy Officer email, northamerica-northeast1 region, and omit personal name"
+      "/privacy should list confirmed Privacy Officer email and omit personal name"
     );
+    for (const leakedDetail of [
+      "Google Cloud",
+      "Cloud Run",
+      "Firestore",
+      "northamerica-northeast1",
+      "Resend",
+      "/api/auth",
+      "12-hour session",
+    ]) {
+      assert.strictEqual(
+        privacyHtml.includes(leakedDetail),
+        false,
+        `/privacy should not expose internal vendor or security detail: ${leakedDetail}`
+      );
+    }
 
     const seoSlugs = [
       "calculators",

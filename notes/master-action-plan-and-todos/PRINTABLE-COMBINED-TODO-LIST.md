@@ -195,7 +195,7 @@
 - **Task Description:** Have a licensed Nexus Level 3 broker review `privacy.html`, confirm whether a named Designated Privacy Officer should be listed alongside `info@nexusinsurancebrokers.com`, and verify production cloud/email hosting regions.
 - **Sub-Tasks:**
   - [ ] Confirm whether a named Designated Privacy Officer should be listed alongside `info@nexusinsurancebrokers.com`
-  - [ ] Update `privacy.html` Cloud Run wording to reflect actual live stack (`Vercel yul1 Montréal`, `Google Cloud Firestore northamerica-northeast1`, `Resend`, `GA4 G-SZY3TB0SC1`)
+  - [x] Streamline `privacy.html` to remove specific vendor/region names and internal security endpoint details while preserving Canada/US PIPA cross-border disclosure
   - [ ] Grant Level 3 broker sign-off on `privacy.html`
 
 ---
